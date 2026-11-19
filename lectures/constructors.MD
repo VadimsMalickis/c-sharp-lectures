@@ -285,6 +285,596 @@ BankAccount account =
 
 ---
 
+# C# `ToString()` Metode
+
+## Mācību mērķis
+
+Pēc šīs tēmas apguves students spēs:
+
+- paskaidrot, kas ir `ToString()` metode;
+- izmantot `ToString()` dažādiem datu tipiem;
+- formatēt skaitļus un datumus;
+- pārrakstīt (`override`) `ToString()` savās klasēs;
+- saprast, kāpēc `ToString()` ir svarīga objektorientētajā programmēšanā.
+
+---
+
+# Kas ir `ToString()`?
+
+`ToString()` ir metode, kas pārveido objektu par tekstu (`string`).
+
+Vienkāršāk sakot:
+
+> `ToString()` ļauj iegūt objekta tekstuālu attēlojumu.
+
+Piemērs:
+
+```csharp
+int number = 25;
+
+string text = number.ToString();
+
+Console.WriteLine(text);
+```
+
+Rezultāts:
+
+```text
+25
+```
+
+Šeit skaitlis `25` tika pārveidots par tekstu `"25"`.
+
+---
+
+# Kāpēc nepieciešama ToString()?
+
+Datori glabā datus dažādos tipos:
+
+```csharp
+int
+double
+bool
+DateTime
+Student
+Book
+```
+
+Bet cilvēkiem informācija parasti jāredz tekstā.
+
+Piemēram:
+
+```csharp
+Console.WriteLine(price);
+```
+
+Aizkulisēs bieži tiek izmantota tieši:
+
+```csharp
+price.ToString()
+```
+
+---
+
+# ToString() ar veseliem skaitļiem
+
+```csharp
+int age = 18;
+
+string result = age.ToString();
+
+Console.WriteLine(result);
+```
+
+Rezultāts:
+
+```text
+18
+```
+
+---
+
+# ToString() ar double
+
+```csharp
+double price = 19.99;
+
+string text = price.ToString();
+
+Console.WriteLine(text);
+```
+
+Rezultāts (atkarībā no kultūras):
+
+```text
+19,99
+```
+
+vai
+
+```text
+19.99
+```
+
+---
+
+# ToString() ar bool
+
+```csharp
+bool active = true;
+
+Console.WriteLine(
+    active.ToString());
+```
+
+Rezultāts:
+
+```text
+True
+```
+
+---
+
+# ToString() ar DateTime
+
+```csharp
+DateTime today = DateTime.Now;
+
+Console.WriteLine(
+    today.ToString());
+```
+
+Piemērs:
+
+```text
+19.11.2026 10:35:21
+```
+
+---
+
+# ToString() izmantošana virkņu veidošanai
+
+Bez `ToString()`:
+
+```csharp
+int age = 18;
+
+Console.WriteLine(
+    "Vecums: " + age);
+```
+
+Ar `ToString()`:
+
+```csharp
+int age = 18;
+
+Console.WriteLine(
+    "Vecums: " + age.ToString());
+```
+
+Rezultāts:
+
+```text
+Vecums: 18
+```
+
+---
+
+# Kāpēc ToString() ir pieejama visiem objektiem?
+
+Visas C# klases manto no pamatklases:
+
+```csharp
+Object
+```
+
+Pilnais nosaukums:
+
+```csharp
+System.Object
+```
+
+Šajā klasē jau ir definēta:
+
+```csharp
+ToString()
+```
+
+Tāpēc to var izmantot gandrīz jebkuram objektam.
+
+---
+
+# Piemērs ar klasi
+
+```csharp
+class Student
+{
+    public string Name;
+}
+```
+
+```csharp
+Student student =
+    new Student();
+
+Console.WriteLine(
+    student.ToString());
+```
+
+Rezultāts:
+
+```text
+Student
+```
+
+vai
+
+```text
+ConsoleApp.Student
+```
+
+---
+
+# Kāpēc tas notiek?
+
+Noklusējuma `ToString()` atgriež klases nosaukumu.
+
+Tāpēc bieži programmētāji šo metodi pārraksta.
+
+---
+
+# Override ToString()
+
+Izveidosim savu versiju.
+
+```csharp
+class Student
+{
+    public string Name;
+    public int Age;
+
+    public override string ToString()
+    {
+        return $"{Name}, {Age}";
+    }
+}
+```
+
+---
+
+# Izmantošana
+
+```csharp
+Student student =
+    new Student();
+
+student.Name = "Anna";
+student.Age = 18;
+
+Console.WriteLine(student);
+```
+
+Rezultāts:
+
+```text
+Anna, 18
+```
+
+---
+
+# Priekšrocība
+
+Bez override:
+
+```text
+ConsoleApp.Student
+```
+
+Ar override:
+
+```text
+Anna, 18
+```
+
+Daudz informatīvāk.
+
+---
+
+# ToString() un Console.WriteLine()
+
+Šie divi kodi ir līdzvērtīgi.
+
+```csharp
+Console.WriteLine(student);
+```
+
+un
+
+```csharp
+Console.WriteLine(
+    student.ToString());
+```
+
+`Console.WriteLine()` automātiski izsauc `ToString()`.
+
+---
+
+# Skaitļu formatēšana
+
+`ToString()` ļauj norādīt formātu.
+
+---
+
+## Divas zīmes aiz komata
+
+```csharp
+double price = 12.3456;
+
+Console.WriteLine(
+    price.ToString("F2"));
+```
+
+Rezultāts:
+
+```text
+12.35
+```
+
+---
+
+## Bez cipariem aiz komata
+
+```csharp
+double price = 12.987;
+
+Console.WriteLine(
+    price.ToString("F0"));
+```
+
+Rezultāts:
+
+```text
+13
+```
+
+---
+
+# Valūtas formāts
+
+```csharp
+double price = 25.5;
+
+Console.WriteLine(
+    price.ToString("C"));
+```
+
+Rezultāts:
+
+```text
+25,50 €
+```
+
+---
+
+# Procenti
+
+```csharp
+double success = 0.85;
+
+Console.WriteLine(
+    success.ToString("P"));
+```
+
+Rezultāts:
+
+```text
+85,00 %
+```
+
+---
+
+# Datuma formatēšana
+
+---
+
+## Tikai datums
+
+```csharp
+DateTime today =
+    DateTime.Now;
+
+Console.WriteLine(
+    today.ToString("d"));
+```
+
+Rezultāts:
+
+```text
+19.11.2026
+```
+
+---
+
+## Gads-Mēnesis-Diena
+
+```csharp
+Console.WriteLine(
+    today.ToString("yyyy-MM-dd"));
+```
+
+Rezultāts:
+
+```text
+2026-11-19
+```
+
+---
+
+## Laiks
+
+```csharp
+Console.WriteLine(
+    today.ToString("HH:mm"));
+```
+
+Rezultāts:
+
+```text
+10:35
+```
+
+---
+
+# Reāls piemērs
+
+Studentu sistēma:
+
+```csharp
+class Student
+{
+    public string Name;
+    public double AverageMark;
+
+    public override string ToString()
+    {
+        return
+            $"Students: {Name}, " +
+            $"Vidējā atzīme: {AverageMark:F2}";
+    }
+}
+```
+
+Izmantošana:
+
+```csharp
+Student student =
+    new Student
+    {
+        Name = "Jānis",
+        AverageMark = 7.6667
+    };
+
+Console.WriteLine(student);
+```
+
+Rezultāts:
+
+```text
+Students: Jānis, Vidējā atzīme: 7.67
+```
+
+---
+
+# ToString() kolekcijās
+
+```csharp
+List<Student> students =
+    new List<Student>();
+```
+
+Ja ir pārrakstīts `ToString()`:
+
+```csharp
+foreach (Student s in students)
+{
+    Console.WriteLine(s);
+}
+```
+
+informācija būs daudz lasāmāka.
+
+---
+
+# Tipiskākās kļūdas
+
+## Aizmirsts override
+
+Nepareizi:
+
+```csharp
+public string ToString()
+{
+}
+```
+
+Pareizi:
+
+```csharp
+public override string ToString()
+{
+}
+```
+
+---
+
+## Aizmirsts return
+
+Nepareizi:
+
+```csharp
+public override string ToString()
+{
+}
+```
+
+Kompilācijas kļūda.
+
+---
+
+## Nepareizs atgriežamais tips
+
+Nepareizi:
+
+```csharp
+public override int ToString()
+{
+}
+```
+
+Pareizi:
+
+```csharp
+public override string ToString()
+{
+}
+```
+
+---
+
+
+# Kontroljautājumi
+
+1. Kas ir `ToString()` metode?
+2. Kādu datu tipu tā atgriež?
+3. Kurā klasē sākotnēji definēta `ToString()`?
+4. Kāpēc izmanto `override ToString()`?
+5. Ko atgriež noklusējuma `ToString()`?
+6. Kā noformatēt skaitli ar divām zīmēm aiz komata?
+7. Kā izvadīt datumu formātā `yyyy-MM-dd`?
+8. Vai `Console.WriteLine(object)` izmanto `ToString()`?
+9. Kāpēc `ToString()` ir noderīga atkļūdošanā?
+10. Kādu ieguvumu dod pārrakstīta `ToString()` metode savās klasēs?
+
+---
+
+# Kopsavilkums
+
+✅ `ToString()` pārvērš objektu tekstā.
+
+✅ Tā pieejama visiem objektiem, jo nāk no `System.Object`.
+
+✅ Skaitļiem, datumiem un citiem tipiem `ToString()` ļauj formatēt izvadi.
+
+✅ `override ToString()` ļauj definēt, kā objekts jāattēlo tekstā.
+
+✅ `Console.WriteLine()` automātiski izmanto `ToString()`.
+
+✅ Pārrakstīta `ToString()` metode padara objektus saprotamākus un atvieglo atkļūdošanu.
+
+> `ToString()` ir viena no visbiežāk izmantotajām metodēm C# valodā, jo tā savieno programmas datus ar cilvēkam saprotamu tekstu.
+
+---
+
 # Kas ir Properties?
 
 Līdz šim izmantojām publiskus laukus.
