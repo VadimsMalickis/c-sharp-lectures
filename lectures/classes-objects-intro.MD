@@ -111,7 +111,7 @@ Pēteris
 
 # Nestatiski (parasti) lauki
 
-Nestatiski lauki pieder katram objektam atsevišķi.
+Nestatiski (non-static) lauki pieder katram objektam atsevišķi.
 
 ```csharp
 class Student
@@ -333,7 +333,7 @@ Izmanto, ja:
 
 ✅ Dati ir kopīgi visai sistēmai
 
-✅ Metodei nav vajadzīgs objekta stāvoklis
+✅ Metodei nav vajadzīgs objekta stāvoklis (lauki)
 
 ✅ Aprēķini ir universāli
 
@@ -369,29 +369,6 @@ Pasūtījumi
 
 ---
 
-
-Pareizi:
-
-```csharp
-Person person = new Person();
-
-person.Name = "Anna";
-```
-
----
-
-## 2. Piekļuve private laukam
-
-Nepareizi:
-
-```csharp
-person.age = 18;
-```
-
-Ja `age` ir `private`.
-
----
-
 ## 3. Statiska metode mēģina izmantot nestatisku lauku
 
 Nepareizi:
@@ -424,7 +401,7 @@ Ja `Name` nav statisks.
 
 # Kopsavilkums
 
-✅ Klase ir objekta veidne.
+✅ Klase ir objekta veidne (blueprint).
 
 ✅ Objekts ir klases instance.
 
