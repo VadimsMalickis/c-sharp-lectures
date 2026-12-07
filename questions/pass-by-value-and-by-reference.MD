@@ -8,8 +8,6 @@
 ## Jautājums Nr.1 - Value Type kopēšana
 
 ```csharp
-using System;
-
 class Program
 {
     static void Main()
@@ -24,15 +22,13 @@ class Program
 }
 ```
 
-**Kāds būs programmas izvads?**
+**Kāds būs programmas izvade?**
 
 ---
 
 ## Jautājums Nr.2 - Divi Value Type mainīgie
 
 ```csharp
-using System;
-
 class Program
 {
     static void Main()
@@ -47,15 +43,13 @@ class Program
 }
 ```
 
-**Kāds būs programmas izvads?**
+**Kāds būs programmas izvade?**
 
 ---
 
 ## Jautājums Nr.3 - Reference Type masīvs
 
 ```csharp
-using System;
-
 class Program
 {
     static void Main()
@@ -70,7 +64,7 @@ class Program
 }
 ```
 
-**Kāds būs programmas izvads?**
+**Kāds būs programmas izvade?**
 
 ---
 
@@ -97,15 +91,13 @@ class Program
 }
 ```
 
-**Kāds būs programmas izvads?**
+**Kāds būs programmas izvade?**
 
 ---
 
 ## Jautājums Nr.5 - Pass-by-Value ar aprēķinu
 
 ```csharp
-using System;
-
 class Program
 {
     static void Main()
@@ -131,8 +123,6 @@ class Program
 ## Jautājums Nr.6 - Reference Type parametrs
 
 ```csharp
-using System;
-
 class Program
 {
     static void Main()
@@ -162,8 +152,6 @@ class Program
 ## Jautājums Nr.7 - Atsauces pāradresēšana
 
 ```csharp
-using System;
-
 class Program
 {
     static void Main()
@@ -209,123 +197,116 @@ class Program
 }
 ```
 
-**Kāds būs progr*mmas izvads?**
+**Kāds būs programmas izvade?**
 
 ---
 
-## Jautājums*Nr.9 - Klases objekts *Reference Type)
+## Jautājums Nr.9 - Klases objekts Reference Type
 
 ```csharp
-using S*stem;
-
-*lass Student
-{
-    public string N*me { get; set; }
-}
-
-class Program
-*
-   *static void Main()
-    {
-        S*udent student1 = new Student();
-  *     student1.Name = "Anna";
-
-    *   Student student2 = student1*
-
-        student2.Name = "Marta";*
-*       Console.WriteLine(student1.*ame);
-    }
-}
-```
-
-**Kāds būs prog*ammas izvads?**
-
----
-
-## Jautājums*Nr.10 - Objekts kā*parametrs
-
-```csharp
-using System;*
-*lass Student
-{
-    public string N*me { get; set; }
-}
-
-class Program
-*
-    static void Main()
-*   {
-        Student student =*new Student();
-        student.Nam* = "Anna";
-
-        ChangeStudent(*tudent);
-
-        Console.WriteLin*(student.Name);
-    }
-
-    static *oid ChangeStudent*Student s)
-    {
-        s.Name = *Jānis";
-    }
-}
-```
-
-**Kāds būs pr*grammas izvads?**
-
----
-
-#*Papildjautājums Nr.*1 - ref ar objektu
-
-```csharp*using System;
-
 class Student
 {
-   *public*string Name { get; set; }
+    public string N*me { get; set; }
 }
 
-class*Program
+class Program
 {
-    static void Main()
- *  {
-        Student student = new *tudent();
-        student.Name*= "Anna";
+   static void Main()
+    {
+        Student student1 = new Student();
+        student1.Name = "Anna";
 
-        ReplaceStudent(*ef student);
+        Student student2 = student1;
 
-        Console.Writ*Line(student.Name);
-*   }
-
-    static void ReplaceStude*t(ref Student s*
-   *{
-        s = new Student();
-     *  s.Name = "Marta";
+        student2.Name = "Marta";
+        Console.WriteLine(student1.Name);
     }
 }
 ```
 
 **Kāds būs programmas izvads?**
 
----*
-# Papildjautājums Nr.12 - Sarežģī*āks piemērs
+---
 
-```*sharp
-using System;
+## Jautājums Nr.10 - Objekts kā parametrs
 
-class Program*{
+```csharp
+class Student
+{
+    public string N*me { get; set; }
+}
+
+class Program
+{
     static void Main()
-    {
-   *    int[] numbers = { 5,*10, 15 };
+   {
+        Student student = new Student();
+        student.Name = "Anna";
 
-        Modify*numbers);
+        ChangeStudent(student);
 
-        Console.WriteLi*e(numbers[2]);
-*   }
-
-    static void Modify(int[]*values)
-    {
-        values*2] = values*0] + values[1];
+        Console.WriteLine(student.Name);
     }
-*
+
+    static void ChangeStudent(Student s)
+    {
+        s.Name = "Jānis";
+    }
+}
 ```
 
-**Kāds būs programmas*izvads?**
+**Kāds būs pragrammas izvade?**
+
+---
+
+#*Papildjautājums Nr.1 - ref ar objektu
+
+```csharp
+class Student
+{
+   public string Name { get; set; }
+}
+
+class Program
+{
+    static void Main()
+    {
+        Student student = new Student();
+        student.Name = "Anna";
+
+        ReplaceStudent(ref student);
+
+        Console.WriteLine(student.Name);
+    }
+
+    static void ReplaceStudent(ref Student s)
+    {
+        s = new Student();
+        s.Name = "Marta";
+    }
+}
+```
+
+**Kāds būs programmas izvads?**
+
+---
+# Papildjautājums Nr.12 - Sarežģītāks piemērs
+
+```csharp
+class Program {
+    static void Main()
+    {
+        int[] numbers = { 5,*10, 15 };
+
+        Modify(numbers);
+
+        Console.WriteLine(numbers[2]);
+    }
+
+    static void Modify(int[] values)
+    {
+        values[2] = values[0] + values[1];
+    }
+```
+
+**Kāds būs programmas izvade?**
